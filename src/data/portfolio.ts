@@ -548,8 +548,35 @@ export const portfolioData: PortfolioData = {
       "Interactive 3D web experiences, AI-powered platforms, intelligent document pipelines, and custom eCommerce solutions.",
     items: [
       {
-        id: "hypercar-3d",
+        id: "table-craft",
         index: "01",
+        name: "TableCraft",
+        subtitle: "Interactive Table & Data Grid Builder",
+        year: "Featured Project",
+        category: "Next.js · React · TypeScript · UI",
+        visualTheme: "ledger",
+        description:
+          "Designed and developed TableCraft, a modern web application for crafting, customizing, and previewing structured data tables with clean typography, responsive layouts, and interactive controls.",
+        problem:
+          "Building and styling complex, responsive data tables from scratch is repetitive and slows down frontend delivery.",
+        role: "Full-Stack Developer",
+        contributions: [
+          "Built an interactive table configuration and live preview interface in Next.js and React.",
+          "Engineered responsive table layouts and clean visual hierarchy with TypeScript.",
+          "Deployed to production on Vercel with fast load times and accessible UI controls.",
+        ],
+        features: [
+          "Interactive table customization",
+          "Responsive, clean data-grid layouts",
+          "Live preview & export-ready UI",
+        ],
+        technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+        imageUrl: "/projects/table-craft.png",
+        liveUrl: "https://table-craft-xi.vercel.app/",
+      },
+      {
+        id: "hypercar-3d",
+        index: "02",
         name: "HyperCar – Interactive 3D Automotive Experience",
         subtitle: "Immersive 3D Showcase & Scroll-Driven Storytelling",
         year: "Featured Project",
@@ -576,7 +603,7 @@ export const portfolioData: PortfolioData = {
       },
       {
         id: "apple-showcase",
-        index: "02",
+        index: "03",
         name: "Apple Showcase",
         subtitle: "Interactive Product Presentation & Motion UI",
         year: "Featured Project",
@@ -603,7 +630,7 @@ export const portfolioData: PortfolioData = {
       },
       {
         id: "integrity-poolscapes",
-        index: "03",
+        index: "04",
         name: "Integrity Poolscapes",
         subtitle: "Custom WordPress & Payment-Enabled Business Platform",
         year: "Featured Project",
@@ -630,7 +657,7 @@ export const portfolioData: PortfolioData = {
       },
       {
         id: "autocv-builder",
-        index: "04",
+        index: "05",
         name: "AutoCV – AI-Powered ATS-Friendly CV Builder",
         subtitle: "Structured Resume Generation & Customizable Templates",
         year: "Featured Project",
@@ -657,7 +684,7 @@ export const portfolioData: PortfolioData = {
       },
       {
         id: "docuflow-pipeline",
-        index: "05",
+        index: "06",
         name: "DocuFlow: Intelligent Document & Invoice Processing Pipeline",
         subtitle: "Automated Extraction & Schema-Validated Ingestion",
         year: "Featured Project",
@@ -684,7 +711,7 @@ export const portfolioData: PortfolioData = {
       },
       {
         id: "talentmatch-ai",
-        index: "06",
+        index: "07",
         name: "TalentMatch AI: Resume Screening & Rubric Evaluation Platform",
         subtitle: "Automated Candidate Scoring & Structured Evaluation",
         year: "Featured Project",
