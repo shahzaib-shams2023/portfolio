@@ -775,18 +775,6 @@ export const portfolioData: PortfolioData = {
           "liveUrl": "https://seanbryancreative.com/"
         },
         {
-          "id": "site-watergardenforsale-com",
-          "name": "Watergarden 1403 — Luxury Real Estate",
-          "category": "Business & Corporate",
-          "description": "Luxury waterfront residence showcase featuring property highlights, architectural galleries, and direct buyer inquiries.",
-          "technologies": [
-            "WordPress",
-            "Elementor"
-          ],
-          "imageUrl": "/projects/sites/watergardenforsale-com.jpg",
-          "liveUrl": "https://watergardenforsale.com/"
-        },
-        {
           "id": "site-anybye-h20-com",
           "name": "ANY by E-H2O | Beauty & Personal Styling",
           "category": "eCommerce & Retail",
