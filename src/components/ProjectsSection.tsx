@@ -18,9 +18,19 @@ export function ProjectsSection() {
   const trackRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [drawerProject, setDrawerProject] = useState<ProjectItem | null>(null);
+  const [siteCategory, setSiteCategory] = useState<string>("All");
   const reducedMotion = useReducedMotion();
 
   const projects = portfolioData.projects.items;
+  const clientWebsites = portfolioData.projects.clientWebsites;
+  const categories = clientWebsites
+    ? ["All", ...Array.from(new Set(clientWebsites.items.map((item) => item.category)))]
+    : [];
+  const filteredClientWebsites = clientWebsites
+    ? siteCategory === "All"
+      ? clientWebsites.items
+      : clientWebsites.items.filter((item) => item.category === siteCategory)
+    : [];
 
   useGSAP(
     () => {
@@ -259,6 +269,116 @@ export function ProjectsSection() {
           ))}
         </div>
       </div>
+
+      {/* Live Client Websites Grid */}
+      {clientWebsites && clientWebsites.items.length > 0 && (
+        <div className="mx-auto max-w-[1440px] border-t border-white/10 px-5 py-20 sm:px-8 lg:px-12">
+          <div className="flex flex-col justify-between gap-6 border-b border-white/12 pb-8 lg:flex-row lg:items-end">
+            <div>
+              <p className="mb-3 font-mono text-xs tracking-[0.18em] text-[#e84a27] uppercase">
+                {clientWebsites.eyebrow}
+              </p>
+              <h3 className="font-display text-[clamp(1.8rem,3.6vw,3rem)] leading-[1.02] font-extrabold tracking-tight">
+                {clientWebsites.headline}
+              </h3>
+            </div>
+            <p className="max-w-lg text-sm leading-relaxed text-[#a9a397] sm:text-base">
+              {clientWebsites.description}
+            </p>
+          </div>
+
+          {/* Category Filter Pills */}
+          <div className="mt-8 flex flex-wrap gap-2">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setSiteCategory(cat)}
+                className={`min-h-[38px] border px-4 py-1.5 font-mono text-[11px] tracking-[0.12em] uppercase transition-colors ${
+                  siteCategory === cat
+                    ? "border-[#e84a27] bg-[#e84a27] text-white"
+                    : "border-white/15 bg-[#141412] text-[#a9a397] hover:border-white/35 hover:text-[#f4f0e8]"
+                }`}
+              >
+                {cat}
+                {cat === "All"
+                  ? ` (${clientWebsites.items.length})`
+                  : ` (${clientWebsites.items.filter((i) => i.category === cat).length})`}
+              </button>
+            ))}
+          </div>
+
+          {/* Grid */}
+          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {filteredClientWebsites.map((site) => (
+              <article
+                key={site.id}
+                className="group flex flex-col overflow-hidden border border-white/12 bg-[#141412] transition-colors hover:border-[#e84a27]/60"
+              >
+                <a
+                  href={site.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Open ${site.name} live website`}
+                  data-cursor-label="VISIT"
+                  className="relative block aspect-[16/10] w-full overflow-hidden border-b border-white/10 bg-[#11110f]"
+                >
+                  <img
+                    src={site.imageUrl}
+                    alt={`${site.name} preview`}
+                    loading="lazy"
+                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b0b0a]/70 via-transparent to-transparent opacity-70 transition-opacity group-hover:opacity-40" />
+                  <span className="absolute top-3 left-3 border border-white/15 bg-[#0b0b0a]/85 px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] text-[#c8b89a] uppercase backdrop-blur-xs">
+                    {site.category}
+                  </span>
+                </a>
+
+                <div className="flex flex-1 flex-col justify-between gap-4 p-5">
+                  <div>
+                    <a
+                      href={site.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-start gap-2 font-display text-lg leading-snug font-bold text-[#f4f0e8] transition-colors hover:text-[#e84a27]"
+                    >
+                      <span>{site.name}</span>
+                      <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-[#e84a27]" aria-hidden="true" />
+                    </a>
+                    <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#a9a397] sm:text-sm">
+                      {site.description}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-3.5">
+                    <div className="flex flex-wrap gap-1.5">
+                      {site.technologies.slice(0, 3).map((tech) => (
+                        <span
+                          key={tech}
+                          className="border border-white/12 bg-[#0b0b0a] px-2 py-0.5 font-mono text-[10px] text-[#d4cfc4]"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+
+                    <a
+                      href={site.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-mono text-[11px] tracking-[0.12em] text-[#e84a27] uppercase transition-colors hover:text-[#ff5b36]"
+                    >
+                      <span>Live</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      )}
 
       <ProjectDrawer
         project={drawerProject}

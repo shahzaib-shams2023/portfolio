@@ -26,7 +26,7 @@ export function ProjectVisual({
           <img
             src={imageUrl}
             alt={name ? `${name} preview` : `${subtitle} preview`}
-            className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover/visual:scale-[1.03]"
+            className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 group-hover/visual:scale-[1.03]"
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b0b0a]/80 via-[#0b0b0a]/20 to-[#0b0b0a]/60" />
         </>
