@@ -43,7 +43,6 @@ export interface ClientWebsiteItem {
   name: string;
   category:
     | "Business & Corporate"
-    | "Author & Publishing"
     | "eCommerce & Retail"
     | "Healthcare & Wellness";
   description: string;
@@ -761,21 +760,8 @@ export const portfolioData: PortfolioData = {
       eyebrow: "03B // Live Client Deployments",
       headline: "Client Websites & Production Builds",
       description:
-        "Verified live client websites spanning publishing, corporate ecosystems, healthcare, and eCommerce—click any preview to open the live site.",
+        "Verified live client websites spanning corporate ecosystems, healthcare, and eCommerce—click any preview to open the live site.",
       items: [
-        {
-          "id": "site-albertsirianoauthor-com",
-          "name": "Albert M. Siriano — Author Website",
-          "category": "Author & Publishing",
-          "description": "Author showcase and online bookstore for Albert M. Siriano, featuring book storytelling, biography, and WooCommerce ordering.",
-          "technologies": [
-            "WordPress",
-            "Elementor",
-            "WooCommerce"
-          ],
-          "imageUrl": "/projects/sites/albertsirianoauthor-com.jpg",
-          "liveUrl": "https://albertsirianoauthor.com/"
-        },
         {
           "id": "site-seanbryancreative-com",
           "name": "Sean Bryan Creative",
@@ -801,19 +787,6 @@ export const portfolioData: PortfolioData = {
           "liveUrl": "https://watergardenforsale.com/"
         },
         {
-          "id": "site-adrienswormhole-com",
-          "name": "Adrien Philips — Author & Events Portal",
-          "category": "Author & Publishing",
-          "description": "Interactive author portal featuring books, blogs, live events, media galleries, and WooCommerce book sales.",
-          "technologies": [
-            "WordPress",
-            "Elementor",
-            "WooCommerce"
-          ],
-          "imageUrl": "/projects/sites/adrienswormhole-com.jpg",
-          "liveUrl": "https://adrienswormhole.com/"
-        },
-        {
           "id": "site-anybye-h20-com",
           "name": "ANY by E-H2O | Beauty & Personal Styling",
           "category": "eCommerce & Retail",
@@ -825,19 +798,6 @@ export const portfolioData: PortfolioData = {
           ],
           "imageUrl": "/projects/sites/anybye-h20-com.jpg",
           "liveUrl": "https://anybye-h20.com/"
-        },
-        {
-          "id": "site-davidhaveltheauthor-com",
-          "name": "David Edward Havel — Author Website",
-          "category": "Author & Publishing",
-          "description": "Official author website and digital bookstore for David Edward Havel with featured publications, blog, and contact.",
-          "technologies": [
-            "WordPress",
-            "Elementor",
-            "WooCommerce"
-          ],
-          "imageUrl": "/projects/sites/davidhaveltheauthor-com.jpg",
-          "liveUrl": "https://davidhaveltheauthor.com/"
         },
         {
           "id": "site-demowebdesign-live--bob",
@@ -853,32 +813,6 @@ export const portfolioData: PortfolioData = {
           "liveUrl": "https://demowebdesign.live/bob/"
         },
         {
-          "id": "site-demowebdesign-live--lynette-wilkins",
-          "name": "Lynette Wilkins — Author & Ministry",
-          "category": "Author & Publishing",
-          "description": "Custom author and mission showcase highlighting books, personal story, and WooCommerce book purchases.",
-          "technologies": [
-            "WordPress",
-            "Elementor",
-            "WooCommerce"
-          ],
-          "imageUrl": "/projects/sites/demowebdesign-live--lynette-wilkins.jpg",
-          "liveUrl": "https://demowebdesign.live/lynette-wilkins/"
-        },
-        {
-          "id": "site-demowebdesign-live--muzaffar-hussain",
-          "name": "Muzaffar Hussain — Author Showcase",
-          "category": "Author & Publishing",
-          "description": "Editorial author website presenting published works, biography, and direct reader engagement.",
-          "technologies": [
-            "WordPress",
-            "Elementor",
-            "WooCommerce"
-          ],
-          "imageUrl": "/projects/sites/demowebdesign-live--muzaffar-hussain.jpg",
-          "liveUrl": "https://demowebdesign.live/muzaffar-hussain/"
-        },
-        {
           "id": "site-demowebdesign-live--robert-doran",
           "name": "Robert Doran — Medicare Advisory",
           "category": "Business & Corporate",
@@ -892,32 +826,6 @@ export const portfolioData: PortfolioData = {
           "liveUrl": "https://demowebdesign.live/robert-doran/"
         },
         {
-          "id": "site-donnastovalltheauthor-com",
-          "name": "Donna D. Stovall — Author Website",
-          "category": "Author & Publishing",
-          "description": "Author brand and book catalog for Donna D. Stovall featuring media gallery, book previews, and WooCommerce checkout.",
-          "technologies": [
-            "WordPress",
-            "Elementor",
-            "WooCommerce"
-          ],
-          "imageUrl": "/projects/sites/donnastovalltheauthor-com.jpg",
-          "liveUrl": "https://donnastovalltheauthor.com/"
-        },
-        {
-          "id": "site-drhillleadership-com",
-          "name": "Robert F. Hill, Ed.D — Leadership",
-          "category": "Author & Publishing",
-          "description": "Executive leadership platform and book showcase for Dr. Robert F. Hill featuring articles, speaking, and publications.",
-          "technologies": [
-            "WordPress",
-            "Elementor",
-            "WooCommerce"
-          ],
-          "imageUrl": "/projects/sites/drhillleadership-com.jpg",
-          "liveUrl": "https://drhillleadership.com/"
-        },
-        {
           "id": "site-drjohnwshoward-com",
           "name": "Dr. John W.S. Howard — Author & Wellness",
           "category": "Healthcare & Wellness",
@@ -929,19 +837,6 @@ export const portfolioData: PortfolioData = {
           ],
           "imageUrl": "/projects/sites/drjohnwshoward-com.jpg",
           "liveUrl": "https://drjohnwshoward.com/"
-        },
-        {
-          "id": "site-drsharlaythosen-com",
-          "name": "Dr. Sharlay Thosen — Author & Speaker",
-          "category": "Author & Publishing",
-          "description": "Author and speaker portal with book catalog, blog, events calendar, and video/photo gallery.",
-          "technologies": [
-            "WordPress",
-            "Elementor",
-            "WooCommerce"
-          ],
-          "imageUrl": "/projects/sites/drsharlaythosen-com.jpg",
-          "liveUrl": "https://drsharlaythosen.com/"
         },
         {
           "id": "site-earthh20corporation-com",
@@ -996,19 +891,6 @@ export const portfolioData: PortfolioData = {
           "liveUrl": "https://eh20-productions.com/"
         },
         {
-          "id": "site-janisroszman-com",
-          "name": "Janis Roszman — Author Website",
-          "category": "Author & Publishing",
-          "description": "Multi-page author platform with book showcase, blog, events schedule, and multimedia gallery.",
-          "technologies": [
-            "WordPress",
-            "Elementor",
-            "WooCommerce"
-          ],
-          "imageUrl": "/projects/sites/janisroszman-com.jpg",
-          "liveUrl": "https://janisroszman.com/"
-        },
-        {
           "id": "site-kwaku-rediscovered-com",
           "name": "Kwaku-Rediscovered — Executive Insights",
           "category": "Business & Corporate",
@@ -1031,45 +913,6 @@ export const portfolioData: PortfolioData = {
           ],
           "imageUrl": "/projects/sites/mazizcpa-com.jpg",
           "liveUrl": "https://mazizcpa.com/"
-        },
-        {
-          "id": "site-morganinsights-com",
-          "name": "Patricia Morgan — Author & Speaker",
-          "category": "Author & Publishing",
-          "description": "Author and speaking platform showcasing books, blog articles, events, and WooCommerce store.",
-          "technologies": [
-            "WordPress",
-            "Elementor",
-            "WooCommerce"
-          ],
-          "imageUrl": "/projects/sites/morganinsights-com.jpg",
-          "liveUrl": "https://morganinsights.com/"
-        },
-        {
-          "id": "site-tillyfernauthor-com",
-          "name": "Tilly Fern — Author Website",
-          "category": "Author & Publishing",
-          "description": "Romance and fiction author website featuring bestselling novels, multimedia gallery, and WooCommerce ordering.",
-          "technologies": [
-            "WordPress",
-            "Elementor",
-            "WooCommerce"
-          ],
-          "imageUrl": "/projects/sites/tillyfernauthor-com.jpg",
-          "liveUrl": "https://tillyfernauthor.com/"
-        },
-        {
-          "id": "site-vhpetersbooks-com",
-          "name": "Vernon H. Peters — Author Website",
-          "category": "Author & Publishing",
-          "description": "Author site and storefront for Vernon H. Peters featuring his novel \"God Is In The Plan\" and direct purchasing.",
-          "technologies": [
-            "WordPress",
-            "Elementor",
-            "WooCommerce"
-          ],
-          "imageUrl": "/projects/sites/vhpetersbooks-com.jpg",
-          "liveUrl": "https://vhpetersbooks.com/"
         },
         {
           "id": "site-roadreadydetailers-com",
@@ -1162,19 +1005,6 @@ export const portfolioData: PortfolioData = {
           "liveUrl": "https://romatherapeuticservices.com/"
         },
         {
-          "id": "site-authormichaelmartino-com",
-          "name": "Michael Martino — Author & Film",
-          "category": "Author & Publishing",
-          "description": "Official author and film project site featuring books, blogs, movie adaptations, and WooCommerce store.",
-          "technologies": [
-            "WordPress",
-            "Elementor",
-            "WooCommerce"
-          ],
-          "imageUrl": "/projects/sites/authormichaelmartino-com.jpg",
-          "liveUrl": "https://authormichaelmartino.com/"
-        },
-        {
           "id": "site-1source-cabinets-com",
           "name": "1 Source Cabinets LLC",
           "category": "eCommerce & Retail",
@@ -1185,19 +1015,6 @@ export const portfolioData: PortfolioData = {
           ],
           "imageUrl": "/projects/sites/1source-cabinets-com.jpg",
           "liveUrl": "https://www.1source-cabinets.com/"
-        },
-        {
-          "id": "site-demowebdesign-live--oluwaseun",
-          "name": "Oluwaseun Animashaun — Author Website",
-          "category": "Author & Publishing",
-          "description": "Atmospheric editorial author showcase for \"Orí: The God Within You\" featuring interactive storytelling and book store.",
-          "technologies": [
-            "WordPress",
-            "Elementor",
-            "WooCommerce"
-          ],
-          "imageUrl": "/projects/sites/demowebdesign-live--oluwaseun.jpg",
-          "liveUrl": "https://demowebdesign.live/oluwaseun/"
         },
         {
           "id": "site-demowebdesign-live--martinoforpresident",
@@ -1212,45 +1029,6 @@ export const portfolioData: PortfolioData = {
           ],
           "imageUrl": "/projects/sites/demowebdesign-live--martinoforpresident.jpg",
           "liveUrl": "https://demowebdesign.live/martinoforpresident/"
-        },
-        {
-          "id": "site-demowebdesign-live--esther",
-          "name": "Esther — Author Showcase",
-          "category": "Author & Publishing",
-          "description": "Story-driven author website showcasing published books, biography, and direct reader contact.",
-          "technologies": [
-            "WordPress",
-            "Elementor",
-            "WooCommerce"
-          ],
-          "imageUrl": "/projects/sites/demowebdesign-live--esther.jpg",
-          "liveUrl": "https://demowebdesign.live/esther/"
-        },
-        {
-          "id": "site-whythehydrantsfailed-com",
-          "name": "Robert Simpson — Why The Hydrants Failed",
-          "category": "Author & Publishing",
-          "description": "Author, podcast, and investigative media site featuring books, video briefings, updates, and WooCommerce store.",
-          "technologies": [
-            "WordPress",
-            "Elementor",
-            "WooCommerce"
-          ],
-          "imageUrl": "/projects/sites/whythehydrantsfailed-com.jpg",
-          "liveUrl": "https://whythehydrantsfailed.com/"
-        },
-        {
-          "id": "site-theargonaughtcaregiver-com",
-          "name": "John-William DeClaris — Author Website",
-          "category": "Author & Publishing",
-          "description": "Bestselling author platform showcasing books, travel photography, essays, and WooCommerce book sales.",
-          "technologies": [
-            "WordPress",
-            "Elementor",
-            "WooCommerce"
-          ],
-          "imageUrl": "/projects/sites/theargonaughtcaregiver-com.jpg",
-          "liveUrl": "https://theargonaughtcaregiver.com/"
         }
       ],
     },
