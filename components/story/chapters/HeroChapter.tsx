@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { identity, marqueeItems } from "@/lib/content";
+import { clientWebsites, identity, marqueeItems } from "@/lib/content";
 import { storyChapters } from "@/lib/story";
 
 const chapter = storyChapters[0];
@@ -33,6 +33,10 @@ export function HeroChapter() {
           <p className="hero-role" data-reveal data-reveal-delay="0.1">
             {identity.role}
           </p>
+          <p className="hero-status" data-reveal data-reveal-delay="0.12">
+            <i aria-hidden="true" />
+            Open for new collaborations
+          </p>
           <p className="chapter-lead" data-reveal data-reveal-delay="0.15">
             Scalable systems, built with <em>interactive craft</em>.
           </p>
@@ -50,7 +54,7 @@ export function HeroChapter() {
           <p className="hero-meta mono" data-reveal data-reveal-delay="0.3">
             <span>{identity.experience} experience</span>
             <span>{identity.location}</span>
-            <span>{identity.availability}</span>
+            <span>{clientWebsites.length} live client sites</span>
           </p>
         </div>
       </div>

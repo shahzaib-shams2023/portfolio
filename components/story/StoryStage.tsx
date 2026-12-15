@@ -66,12 +66,23 @@ export function StoryStage() {
     pointerY: 0,
   });
   const [activeIndex, setActiveIndex] = useState(0);
+  const [previewModel, setPreviewModel] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
   const mobile = useMediaQuery("(max-width: 860px)");
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
 
   const handleReady = useCallback(() => setReady(true), []);
+
+  useEffect(() => {
+    const onPreview = (event: Event) => {
+      const detail = (event as CustomEvent<{ model?: string | null }>).detail;
+      setPreviewModel(detail?.model ?? null);
+    };
+    window.addEventListener("portfolio:play-preview", onPreview);
+    return () =>
+      window.removeEventListener("portfolio:play-preview", onPreview);
+  }, []);
 
   useEffect(() => {
     const elements = Array.from(
@@ -130,6 +141,8 @@ export function StoryStage() {
       if (index !== currentIndex) {
         currentIndex = index;
         setActiveIndex(index);
+        setPreviewModel(null);
+        window.dispatchEvent(new Event("portfolio:play-preview-cleared"));
         const accent = storyChapters[index]?.state.color;
         if (accent) {
           document.documentElement.style.setProperty("--story-accent", accent);
@@ -174,6 +187,7 @@ export function StoryStage() {
                 activeIndex={activeIndex}
                 mobile={mobile}
                 reducedMotion={reducedMotion}
+                previewModel={previewModel}
                 onReady={handleReady}
               />
             </StageBoundary>

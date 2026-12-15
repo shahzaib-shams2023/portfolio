@@ -119,3 +119,25 @@ export type StoryScrollState = {
 };
 
 export type StoryStateRef = { current: StoryScrollState };
+
+export type PlayClip = {
+  id: string;
+  label: string;
+  caption: string;
+  model: string;
+};
+
+export const playClips: PlayClip[] = characterStates.reduce<PlayClip[]>(
+  (clips, state) => {
+    const model = modelByStateId[state.id];
+    if (!model || clips.some((clip) => clip.model === model)) return clips;
+    clips.push({
+      id: state.id,
+      label: state.clip.split(" / ")[0],
+      caption: state.caption,
+      model,
+    });
+    return clips;
+  },
+  [],
+);

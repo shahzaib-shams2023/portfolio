@@ -182,8 +182,25 @@ export function Nav() {
           </ul>
         </nav>
         <div className="mobile-menu__foot">
+          <a
+            className="btn mobile-menu__cta"
+            href="#contact"
+            onClick={(event) => closeAndScroll(event, "#contact")}
+          >
+            Start a conversation
+            <span className="btn__arrow" aria-hidden="true">
+              ↗
+            </span>
+          </a>
           <span className="mono">Karachi, Pakistan · Open for collaborations</span>
           <a href={`mailto:${contact.email}`}>{contact.email}</a>
+          <a
+            href={contact.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {contact.linkedinHandle} ↗
+          </a>
         </div>
       </div>
     </>

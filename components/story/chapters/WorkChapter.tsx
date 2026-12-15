@@ -1,8 +1,7 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
-import { projects, type Project } from "@/lib/content";
+import { clientWebsites, projects, type Project } from "@/lib/content";
 import { storyChapters } from "@/lib/story";
-import { Swatches } from "@/components/Swatches";
 
 const chapter = storyChapters[3];
 
@@ -157,12 +156,32 @@ export function WorkChapter() {
             expressive execution.
           </p>
 
+          <nav className="project-index" data-reveal aria-label="Jump to a project">
+            <span className="eyebrow mono">Jump to a project</span>
+            <ul>
+              {projects.map((project) => (
+                <li key={project.id}>
+                  <a
+                    href={`#project-${project.id}`}
+                    style={
+                      { "--chip-accent": project.accent } as CSSProperties
+                    }
+                  >
+                    <span className="mono">{project.number}</span>
+                    {project.shortTitle}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
           <div className="projects">
             {projects.map((project, index) => (
               <article
                 key={project.id}
+                id={`project-${project.id}`}
                 className="project"
-                aria-labelledby={`project-${project.id}`}
+                aria-labelledby={`project-${project.id}-title`}
                 style={
                   { "--project-accent": project.accent } as CSSProperties
                 }
@@ -178,7 +197,10 @@ export function WorkChapter() {
                     />
                     Project {project.number} / 06
                   </p>
-                  <h3 id={`project-${project.id}`} className="project__title">
+                  <h3
+                    id={`project-${project.id}-title`}
+                    className="project__title"
+                  >
                     {project.title}
                   </h3>
                   <p className="project__desc">{project.description}</p>
@@ -215,10 +237,12 @@ export function WorkChapter() {
 
           <div className="chapter-foot" data-reveal>
             <p>
-              More case studies, code, and experiments are available on request
-              or via LinkedIn.
+              Want proof in production? {clientWebsites.length} live client
+              sites are one chapter down.
             </p>
-            <Swatches />
+            <a className="text-link" href="#clients">
+              See live launches <span aria-hidden="true">↓</span>
+            </a>
           </div>
         </div>
       </div>

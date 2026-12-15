@@ -25,7 +25,7 @@ export function ContactChapter() {
           <h2 id="contact-title" className="chapter-title" data-reveal>
             Let&apos;s build something
             <br />
-            <em>built to last.</em>
+            <em>made to last.</em>
           </h2>
           <p className="chapter-lead" data-reveal>
             {identity.availability} Tell me what you&apos;re building, where it

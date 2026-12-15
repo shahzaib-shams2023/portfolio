@@ -77,6 +77,7 @@ export function OutroChapter() {
 
           <div className="site-footer__meta mono">
             <span>© {new Date().getFullYear()} Shahzaib Shams · Karachi, Pakistan</span>
+            <span>Designed &amp; built with Next.js · Three.js · GSAP</span>
             <a href="#top">Back to top ↑</a>
           </div>
         </div>

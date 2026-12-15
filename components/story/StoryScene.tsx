@@ -11,6 +11,7 @@ type StorySceneProps = {
   activeIndex: number;
   mobile: boolean;
   reducedMotion: boolean;
+  previewModel?: string | null;
   onReady: () => void;
 };
 
@@ -26,6 +27,7 @@ function SceneContent({
   activeIndex,
   mobile,
   reducedMotion,
+  previewModel = null,
   onReady,
 }: StorySceneProps) {
   const rigRef = useRef<THREE.Group>(null);
@@ -35,10 +37,11 @@ function SceneContent({
   const [mounted, setMounted] = useState<Set<number>>(
     () => new Set([0, mobile ? 0 : 1]),
   );
-  const [seenActive, setSeenActive] = useState(activeIndex);
+  const activeKey = `${activeIndex}:${previewModel ?? ""}`;
+  const [seenKey, setSeenKey] = useState(activeKey);
 
-  if (activeIndex !== seenActive) {
-    setSeenActive(activeIndex);
+  if (activeKey !== seenKey) {
+    setSeenKey(activeKey);
     const radius = mobile ? 0 : 1;
     setMounted((previous) => {
       const next = new Set(previous);
@@ -50,14 +53,19 @@ function SceneContent({
     });
   }
 
-  const activeModel = storyChapters[activeIndex]?.model ?? storyChapters[0].model;
-  const renderedModels = Array.from(
+  const chapterModel =
+    storyChapters[activeIndex]?.model ?? storyChapters[0].model;
+  const activeModel = previewModel ?? chapterModel;
+  const mountedModels = Array.from(
     new Set(
       Array.from(mounted)
         .sort((a, b) => a - b)
         .map((index) => storyChapters[index]?.model)
         .filter((url): url is string => Boolean(url)),
     ),
+  );
+  const renderedModels = Array.from(
+    new Set([...mountedModels, ...(previewModel ? [previewModel] : [])]),
   );
 
   const baseY = mobile ? 1.18 : 1.22;
@@ -193,6 +201,7 @@ export function StoryScene({
   activeIndex,
   mobile,
   reducedMotion,
+  previewModel,
   onReady,
 }: StorySceneProps) {
   return (
@@ -216,6 +225,7 @@ export function StoryScene({
         activeIndex={activeIndex}
         mobile={mobile}
         reducedMotion={reducedMotion}
+        previewModel={previewModel}
         onReady={onReady}
       />
     </Canvas>
